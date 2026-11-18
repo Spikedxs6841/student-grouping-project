@@ -1,8 +1,28 @@
 import csv
+import os
 import sys
 
 
 # --- HELPER FUNCTIONS ---
+def parse_manifest(manifest_path):
+    """Reads the manifest file and returns a dictionary of resolved file paths."""
+    base_dir = os.path.dirname(os.path.abspath(manifest_path))
+    file_paths = {}
+
+    with open(manifest_path, "r", encoding="utf-8-sig") as f:
+        for line in f:
+            line = line.strip()
+            # Skip empty lines or comments
+            if not line or line.startswith("#"):
+                continue
+            if "=" in line:
+                key, filename = line.split("=", 1)
+                full_path = os.path.join(base_dir, filename.strip())
+                file_paths[key.strip()] = full_path
+
+    return file_paths
+
+
 def load_csv(filename):
     with open(filename, mode="r", newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
@@ -17,18 +37,34 @@ def save_csv(filename, fieldnames, rows):
 
 # --- MAIN WORKFLOW ---
 def main():
-    # 0. Check command-line arguments
-    if len(sys.argv) != 4:
-        print("Usage: python program.py input.csv output.csv course.csv")
+    # 0. Strictly check for 1 input manifest and 1 output file
+    if len(sys.argv) != 3:
+        print("Usage: python main.py <input_manifest.txt> <output.csv>")
         sys.exit(1)
 
-    input_file = sys.argv[1]
+    manifest_file = sys.argv[1]
     output_file = sys.argv[2]
-    course_file = sys.argv[3]
+
+    # Resolve paths to student.csv and class.csv
+    if not os.path.exists(manifest_file):
+        print(f"Error: Manifest file not found at {manifest_file}")
+        sys.exit(1)
+
+    paths = parse_manifest(manifest_file)
+    student_csv = paths.get("students")
+    class_csv = paths.get("classes")
+
+    # Verify both CSV files exist before opening
+    if not student_csv or not os.path.exists(student_csv):
+        print(f"Error: Student file not found at {student_csv}")
+        sys.exit(1)
+    if not class_csv or not os.path.exists(class_csv):
+        print(f"Error: Class file not found at {class_csv}")
+        sys.exit(1)
 
     # Load data from CSVs
-    students = load_csv(input_file)
-    courses = load_csv(course_file)
+    students = load_csv(student_csv)
+    courses = load_csv(class_csv)
 
     student_headers = list(students[0].keys()) if students else []
 
@@ -66,7 +102,8 @@ def main():
                     continue
                 current_student[key] = input(f"Enter new {key}: ").strip()
 
-            save_csv(input_file, student_headers, students)
+            # Save updates back to the resolved student.csv path
+            save_csv(student_csv, student_headers, students)
             print("Attributes updated!")
             # Loops back to Step 2
 
@@ -77,7 +114,7 @@ def main():
             ]
 
             if not enrolled_courses:
-                print("\nYou are not enrolled in any courses in course.csv.")
+                print("\nYou are not enrolled in any courses in class.csv.")
                 continue
 
             print("\n--- Your Enrolled Courses ---")
@@ -88,7 +125,6 @@ def main():
                 "Enter the number of the course you want to select: "
             ).strip()
 
-            # Validate course selection
             if not course_choice.isdigit() or not (
                 1 <= int(course_choice) <= len(enrolled_courses)
             ):
@@ -99,7 +135,6 @@ def main():
             print(f"\nSelected course: {selected_course}")
 
             # Step 4: Do cosine similarity check (placeholder) and output
-            # Find all other students in the same selected course
             classmates = [
                 row["sid"]
                 for row in courses
@@ -107,7 +142,6 @@ def main():
             ]
             print(f"[Placeholder] Comparing {sid} against classmates: {classmates}")
 
-            # Dummy results sorted from highest to lowest
             dummy_results = [
                 {
                     "course_id": selected_course,
