@@ -3,6 +3,32 @@ import os
 import sys
 
 
+# --- GROUP MATE'S COSINE SIMILARITY FUNCTIONS ---
+def dotproduct(a, b):
+    s = 0
+    for i in range(0, len(a)):
+        s = s + a[i] * b[i]
+    return s
+
+
+def norm(a):
+    s = 0
+    for i in range(0, len(a)):
+        s = s + a[i] ** 2
+    s = s**0.5
+    return s
+
+
+def cosine_similarity_function(a, b):
+    dp = dotproduct(a, b)
+    na = norm(a)
+    nb = norm(b)
+    if na == 0 or nb == 0:  # Safety check to avoid ZeroDivisionError
+        return 0.0
+    s = dp / (na * nb)
+    return s
+
+
 # --- HELPER FUNCTIONS ---
 def parse_manifest(manifest_path):
     """Reads the manifest file and returns a dictionary of resolved file paths."""
@@ -12,7 +38,6 @@ def parse_manifest(manifest_path):
     with open(manifest_path, "r", encoding="utf-8-sig") as f:
         for line in f:
             line = line.strip()
-            # Skip empty lines or comments
             if not line or line.startswith("#"):
                 continue
             if "=" in line:
@@ -35,9 +60,13 @@ def save_csv(filename, fieldnames, rows):
         writer.writerows(rows)
 
 
+def extract_vector(student_dict, feature_columns):
+    """Converts a student's numeric attributes into a list of floats."""
+    return [float(student_dict[col]) for col in feature_columns]
+
+
 # --- MAIN WORKFLOW ---
 def main():
-    # 0. Strictly check for 1 input manifest and 1 output file
     if len(sys.argv) != 3:
         print("Usage: python main.py <input_manifest.txt> <output.csv>")
         sys.exit(1)
@@ -45,41 +74,40 @@ def main():
     manifest_file = sys.argv[1]
     output_file = sys.argv[2]
 
-    # Resolve paths to student.csv and class.csv
     if not os.path.exists(manifest_file):
         print(f"Error: Manifest file not found at {manifest_file}")
         sys.exit(1)
 
     paths = parse_manifest(manifest_file)
     student_csv = paths.get("students")
-    class_csv = paths.get("classes")
+    # Supports either 'courses=course.csv' or 'classes=course.csv' in input.txt
+    course_csv = paths.get("courses") or paths.get("classes")
 
-    # Verify both CSV files exist before opening
     if not student_csv or not os.path.exists(student_csv):
         print(f"Error: Student file not found at {student_csv}")
         sys.exit(1)
-    if not class_csv or not os.path.exists(class_csv):
-        print(f"Error: Class file not found at {class_csv}")
+    if not course_csv or not os.path.exists(course_csv):
+        print(f"Error: Course file not found at {course_csv}")
         sys.exit(1)
 
-    # Load data from CSVs
     students = load_csv(student_csv)
-    courses = load_csv(class_csv)
+    courses = load_csv(course_csv)
 
     student_headers = list(students[0].keys()) if students else []
+    # Columns used for similarity math (excludes non-numeric identifiers like sid/name)
+    ignore_cols = {"sid", "name"}
+    feature_columns = [col for col in student_headers if col.lower() not in ignore_cols]
+
+    # Lookup dictionary for fast student retrieval by SID
+    student_map = {s["sid"]: s for s in students}
 
     # Step 1: Student enters their SID
     sid = input("Enter your SID: ").strip()
-
-    current_student = None
-    for s in students:
-        if s["sid"] == sid:
-            current_student = s
-            break
-
-    if not current_student:
+    if sid not in student_map:
         print("SID not found!")
         sys.exit(1)
+
+    current_student = student_map[sid]
 
     # Main loop for Step 2, Step 3, 3-1, 3-2, and Step 4
     while True:
@@ -102,10 +130,8 @@ def main():
                     continue
                 current_student[key] = input(f"Enter new {key}: ").strip()
 
-            # Save updates back to the resolved student.csv path
             save_csv(student_csv, student_headers, students)
             print("Attributes updated!")
-            # Loops back to Step 2
 
         elif choice == "2":
             # Step 3-2: Student chooses which specific course to check
@@ -114,7 +140,7 @@ def main():
             ]
 
             if not enrolled_courses:
-                print("\nYou are not enrolled in any courses in class.csv.")
+                print("\nYou are not enrolled in any courses in course.csv.")
                 continue
 
             print("\n--- Your Enrolled Courses ---")
@@ -132,31 +158,39 @@ def main():
                 continue
 
             selected_course = enrolled_courses[int(course_choice) - 1]
-            print(f"\nSelected course: {selected_course}")
+            print(f"\nCalculating similarity for course: {selected_course}...")
 
-            # Step 4: Do cosine similarity check (placeholder) and output
-            classmates = [
-                row["sid"]
-                for row in courses
-                if row["course_id"] == selected_course and row["sid"] != sid
-            ]
-            print(f"[Placeholder] Comparing {sid} against classmates: {classmates}")
+            # Step 4: Calculate cosine similarity against classmates
+            my_vector = extract_vector(current_student, feature_columns)
+            results = []
 
-            dummy_results = [
-                {
-                    "course_id": selected_course,
-                    "sid": classmate_sid,
-                    "similarity_score": "0.00",
-                }
-                for classmate_sid in classmates
-            ]
+            for row in courses:
+                if row["course_id"] == selected_course and row["sid"] != sid:
+                    classmate_sid = row["sid"]
+                    if classmate_sid in student_map:
+                        classmate = student_map[classmate_sid]
+                        their_vector = extract_vector(classmate, feature_columns)
+                        score = cosine_similarity_function(my_vector, their_vector)
+                        results.append(
+                            {
+                                "course_id": selected_course,
+                                "sid": classmate_sid,
+                                "name": classmate.get("name", ""),
+                                "similarity_score": round(score, 4),
+                            }
+                        )
 
-            save_csv(
-                output_file,
-                ["course_id", "sid", "similarity_score"],
-                dummy_results,
-            )
-            print(f"Results saved to {output_file}. Exiting program.")
+            # Sort results from highest similarity score to lowest
+            results.sort(key=lambda item: item["similarity_score"], reverse=True)
+
+            # Write results to output.csv
+            output_headers = ["course_id", "sid", "name", "similarity_score"]
+            save_csv(output_file, output_headers, results)
+
+            print(f"\nResults saved to {output_file} (Highest to Lowest):")
+            for r in results:
+                print(f"SID: {r['sid']} | Name: {r['name']} | Score: {r['similarity_score']}")
+
             break
 
         else:

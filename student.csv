@@ -1,3 +1,4 @@
-﻿sid,name,major,study_style
-S001,Alice,CS,Morning
-S002,Bob,Math,Night
+﻿sid,name,coding_skill,teamwork,morning_person
+S001,Alice,5,4,1
+S002,Bob,2,5,0
+S003,Charlie,5,4,1

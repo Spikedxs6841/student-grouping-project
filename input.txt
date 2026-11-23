@@ -1,2 +1,2 @@
 ﻿students=student.csv
-classes=class.csv
+courses=course.csv
