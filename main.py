@@ -123,6 +123,90 @@ def get_student_preference_from_data(index):
 
 #end of function
 
+#scale each attribute by its weight, then reuse cosine_similarity_function
+def weighted_cosine_similarity(a, b, weights):
+    weighted_a = []
+    weighted_b = []
+    for i in range(0, len(a)):
+        weighted_a.append(a[i] * weights[i])
+        weighted_b.append(b[i] * weights[i])
+    return cosine_similarity_function(weighted_a, weighted_b)
+
+
+# weighted similarity comparing + minimum score filter
+def weighted_compare_course(current_student, selected_course, courses, student_map, feature_columns):
+    sid = current_student["sid"]
+
+    # 1. ask user for importance weight (1 to 3) for each attribute
+    print("\n--- Set Importance Weights (1 = Low, 2 = Medium, 3 = High) ---")
+    weights = []
+    for i in range(0, len(feature_columns)):
+        col_name = feature_columns[i]
+        w = input("Weight for " + col_name + " (1, 2, or 3): ").strip()
+        while w != "1" and w != "2" and w != "3":
+            print("Invalid input! Please enter 1, 2, or 3.")
+            w = input("Weight for " + col_name + " (1, 2, or 3): ").strip()
+        weights.append(float(w))
+
+    # 2. ask user for minimum similarity score filter (0.0 to 1.0)
+    min_score = -1.0
+    while min_score < 0.0 or min_score > 1.0:
+        min_input = input("\nEnter minimum similarity score to show (0.0 to 1.0, e.g. 0.85): ").strip()
+        try:
+            min_score = float(min_input)
+            if min_score < 0.0 or min_score > 1.0:
+                print("Please enter a number between 0.0 and 1.0.")
+        except ValueError:
+            print("Invalid number! Please try again.")
+            min_score = -1.0
+
+    # 3. calculate weighted cosine similarity for each classmate in the course
+    my_attributes = get_attributes(current_student, feature_columns)
+    results = []
+    checked_sids = []
+
+    for i in range(0, len(courses)):
+        if courses[i]["course_id"] == selected_course and courses[i]["sid"] != sid:
+            classmate_sid = courses[i]["sid"]
+            if classmate_sid in student_map and classmate_sid not in checked_sids:
+                checked_sids.append(classmate_sid)
+                classmate = student_map[classmate_sid]
+                their_attributes = get_attributes(classmate, feature_columns)
+                score = weighted_cosine_similarity(my_attributes, their_attributes, weights)
+                score = round(score, 4)
+
+                if score >= min_score:
+                    results.append([classmate_sid, classmate["name"], score])
+
+    # 4. sort results from highest score to lowest
+    for i in range(0, len(results)):
+        for j in range(0, len(results) - i - 1):
+            if results[j][2] < results[j + 1][2]:
+                temp = results[j]
+                results[j] = results[j + 1]
+                results[j + 1] = temp
+
+    # 5. print results
+    print("\n=== Weighted Similarity Results (" + selected_course + ") ===")
+    print("Student: " + sid + " (" + current_student["name"] + ")")
+
+    weight_line = "Weights: "
+    for i in range(0, len(feature_columns)):
+        weight_line = weight_line + feature_columns[i] + "=" + str(int(weights[i]))
+        if i < len(feature_columns) - 1:
+            weight_line = weight_line + ", "
+    print(weight_line)
+    print("Minimum Score Filter: " + str(min_score))
+    print("--------------------------------------------------")
+
+    if len(results) == 0:
+        print("No classmates met the minimum similarity score.")
+    else:
+        for i in range(0, len(results)):
+            rank = str(i + 1)
+            print(rank + ". SID: " + results[i][0] + " | Name: " + results[i][1] + " | Score: " + str(results[i][2]))
+
+
 # main code
 def main():
     if sys.argv[1] == "comparing_input.txt":
@@ -247,6 +331,15 @@ def main():
                 # print results in terminal
                 for r in results:
                     print(f"SID: {r['sid']} | Name: {r['name']} | Score: {r['similarity_score']}")
+
+                # ask if user wants weighted similarity comparing with filter for the same course
+                use_weighted = input("\nDo you want to do weighted similarity comparing with filter for " + selected_course + "? (y/n): ").strip().lower()
+                while use_weighted != "y" and use_weighted != "n":
+                    print("Invalid input! Please enter y or n.")
+                    use_weighted = input("Do you want to do weighted similarity comparing with filter for " + selected_course + "? (y/n): ").strip().lower()
+
+                if use_weighted == "y":
+                    weighted_compare_course(current_student, selected_course, courses, student_map, feature_columns)
 
                 break
 
