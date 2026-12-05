@@ -120,7 +120,7 @@ python main.py grouping_input.txt
   ```
   if u wanna (save and exit), u may press 0 then press enter in your keyboard
   
-    ----------------------------------------------------------------------------------------------------
+ ----------------------------------------------------------------------------------------------------
 
   TEST CASE for grouping mode
   copy the text inside the following text of the test case and paste it into a file named "grouping_input.txt" then run on the grouping mode
