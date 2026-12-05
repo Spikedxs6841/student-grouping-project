@@ -149,19 +149,16 @@ python main.py grouping_input.txt
 
   1. Amy
      student id:
-
      ```bash
-  12345678
-  ```
+    12345678
+    ```
 
   password:
-
-```bash
+  ```bash
   ABC123
   ```
   
   invite password:
-
   ```bash
   1a2b3c
   ```
