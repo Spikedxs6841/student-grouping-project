@@ -85,7 +85,11 @@ python main.py grouping_input.txt
   ```
   which acts as a username passcode for all teachers
   
-  3.enter 'i am a teacher' which acts as a password passcode for all teachers
+  2.enter 
+  ```bash
+  i am a teacher
+  ```
+  which acts as a password passcode for all teachers
 
   ----------------------------------------------------------------------------------------------------
 
