@@ -6,7 +6,7 @@ For helping students to from groups in the courses they attend
 
 student id: 14640991
 
-contribution: made the whole grouping mode
+contribution: made the whole grouping mode and all used functions in grouping mode
 
 ### 2.Name:Li Ka Tsun
 
@@ -63,8 +63,7 @@ The flow is:<br>
 ```bash
 python main.py grouping_input.txt
 ```
-  there is a small bug were you have to (save and exit) twice to actually save and exit
-  
+  ----------------------------------------------------------------------------------------------------
   u may enter the number in the () to proceed
   example:
   ```bash
@@ -74,12 +73,18 @@ python main.py grouping_input.txt
   plz insert a number as your option:
   ```
   if u wanna (save and exit), u may press 0 then press enter in your keyboard
+  
+  ----------------------------------------------------------------------------------------------------
+
+  if u wanna login as teacher:
+  1.choose login
+  2.enter 'Brian_University' which acts as a username passcode for all teachers
+  3.enter 'i am a teacher' which acts as a password passcode for all teachers
+
+  ----------------------------------------------------------------------------------------------------
 
   TEST CASE for grouping mode
-  copy the text inside the '' of the test case and paste it into a file named "grouping_input.txt" then run on the mode where you enter
-  ```bash
-  python main.py grouping_input.txt
-  ```
+  copy the text inside the '' of the test case and paste it into a file named "grouping_input.txt" then run on the grouping mode
 test case 1:
 ''
   
