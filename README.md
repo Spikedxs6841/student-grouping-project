@@ -12,5 +12,5 @@ python main.py comparing_input.txt output.csv
 
 For grouping program:
 ```bash
-python main.py grouping_input.txt output.csv
+python main.py grouping_input.txt
 ```
