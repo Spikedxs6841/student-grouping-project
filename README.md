@@ -30,7 +30,7 @@ contribution: made the comparing mode, and structures of comparing_input.txt, st
 
 student  id:14642185
 
-contribution:
+contribution: input
 
 ### 6.Name:Ng Kin Sing
 
