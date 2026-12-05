@@ -2,23 +2,40 @@
 For helping students to from groups in the courses they attend
 
 # Workload allocation
-1.Name:Yu Cheuk San    
+1.Name:Yu Cheuk San
+
 1.student id: 14640991
+
 contribution: made the whole grouping mode
+
 2.Name:Li Ka Tsun
+
 2.student  id:14640641
+
 contribution:
+
 3.Name: Cheng Kwan Chak
+
 3.student  id: 14645102
+
 contribution:
+
 4.Name:Lam Chi Yan
+
 4.student  id:14634984
+
 contribution:
+
 5.Name:Leong Wai Chun
+
 5.student  id:14642185
+
 contribution:
+
 6.Name:Ng Kin Sing
+
 6.student  id:14638528
+
 contribution:
 
 ## How to Run
