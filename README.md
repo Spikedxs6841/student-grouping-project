@@ -163,3 +163,20 @@ invite password:
 ```bash
 1a2b3c
 ```
+
+2. Brian
+   
+student id:
+```bash
+12345678
+```
+
+password:
+```bash
+ABC123
+```
+  
+invite password:
+```bash
+1a2b3c
+```
