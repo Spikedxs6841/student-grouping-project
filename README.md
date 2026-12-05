@@ -120,29 +120,14 @@ python main.py grouping_input.txt
   ```
   if u wanna (save and exit), u may press 0 then press enter in your keyboard
   
-  ----------------------------------------------------------------------------------------------------
-
-  if u wanna login as teacher:
-  1.choose login
-  
-  2.enter 
-  ```bash
-  Brian_University
-  ```
-  which acts as a username passcode for all teachers
-  
-  2.enter 
-  ```bash
-  i am a teacher
-  ```
-  which acts as a password passcode for all teachers
-
-  ----------------------------------------------------------------------------------------------------
+    ----------------------------------------------------------------------------------------------------
 
   TEST CASE for grouping mode
   copy the text inside the following text of the test case and paste it into a file named "grouping_input.txt" then run on the grouping mode
   
   test case 1:
+
+  this test case is made for testihng auto grouping so it contains 25 students
   
   ```bash
   [[[-1, '12345678', 'Amy'], ['ABC123', '1a2b3c'], [1, 2, 3, 4, 5]], [[4, '14640991', 'Brian'], ['A1B2C3', '11aB'], [5, 4, 3, 2, 1]], [[1, '27182818', 'Euler'], ['123', 'AbC'], [3, 3, 2, 2, 1]], [[-2, '24681357', 'Newton'], ['F=ma', 'apple tree'], [4, 1, 3, 2, 1]], [[1, '10293847', 'Toby'], ['undertale', 'deltarune'], [3, 3, 2, 2, 1]], [[2, '31415926', 'Ben'], ['123', 'AbC'], [3, 3, 2, 2, 1]], [[2, '33334444', 'Ben'], ['333', '444'], [3, 1, 2, 2, 1]], [[1, '10002000', 'Yu'], ['is', 'blind'], [3, 3, 2, 2, 5]], [[1, '41223344', 'Fox'], ['undertale', 'deltarune'], [3, 3, 2, 2, 4]], [[-5, '64392211', 'Luke'], ['sky', 'walker'], [2, 5, 1, 2, 1]], [[-3, '48332291', 'Anakin'], ['sky', 'guy'], [2, 1, 2, 5, 4]], [[2, '04932211', 'Crazy'], ['plants', 'taco'], [4, 1, 4, 4, 1]], [[3, '94332291', 'Dave'], ['vs', 'zombie'], [2, 1, 3, 2, 1]], [[3, '94388251', 'Steve'], ['zombii', 'nut'], [1, 5, 5, 1, 1]], [[5, '19975311', 'Steven'], ['uni', 'verse'], [1, 1, 3, 2, 1]], [[-4, '14532291', 'Ani'], ['bky', 'tuy'], [5, 5, 1, 2, 1]], [[5, '45932211', 'Cran'], ['he', 'bron'], [4, 1, 1, 5, 1]], [[3, '44335491', 'Penny'], ['i work at the cheese cake factory', 'i wanna be an actress'], [2, 1, 3, 2, 1]], [[5, '06499211', 'Steved'], ['from', 'jcps'], [4, 1, 5, 4, 5]], [[4, '09992211', 'Steen'], ['bruuh', 'damn'], [1, 4, 3, 3, 1]], [[4, '74532297', 'Anim'], ['before GTA6', 'is in the past'], [5, 5, 1, 2, 1]], [[3, '45932871', 'Che'], ['d', 'cheese'], [1, 1, 1, 4, 5]], [[2, '99335491', 'u'], ['shall', 'not pass'], [2, 1, 3, 2, 1]], [[5, '00399211', 'k'], ['fine', 'my bad'], [4, 1, 6, 4, 5]], [[4, '09992001', 'San'], ['s', 'i am from under tale'], [1, 4, 3, 3, 1]]]
@@ -151,8 +136,32 @@ python main.py grouping_input.txt
 
   test case 2:
 
+  this test case is made to show the limitation of not being able to merge 2 groups that ain't full into a full group
+  the solution to this problem was scraped due to the lack of time
+
   ```bash
   [[[-1, '12345678', 'Amy'], ['ABC123', '1a2b3c'], [1, 2, 3, 4, 5]], [[0, '14640991', 'Brian'], ['A1B2C3', '11aB'], [5, 4, 3, 2, 1]], [[1, '27182818', 'Euler'], ['123', 'AbC'], [3, 3, 2, 2, 1]], [[-2, '24681357', 'Newton'], ['F=ma', 'apple tree'], [3, 3, 2, 2, 1]], [[1, '10293847', 'Toby'], ['undertale', 'deltarune'], [3, 3, 2, 2, 1]], [[2, '31415926', 'Ben'], ['123', 'AbC'], [3, 3, 2, 2, 1]]]
   ```
 
+
+
+  if test cases above are used then u may log in as following students 
+
+  1. Amy
+     student id:
+
+     ```bash
+  12345678
+  ```
+
+  password:
+
+```bash
+  ABC123
+  ```
   
+  invite password:
+
+  ```bash
+  1a2b3c
+  ```
