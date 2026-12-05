@@ -10,7 +10,7 @@ contribution: made the whole grouping mode and all used functions in grouping mo
 ```bash
 python main.py grouping_input.txt
 ```
-from the planning to input, processing and output part but others might have edited it 
+from the planning to input, processing and output part all by myself
 
 ### 2.Name:Li Ka Tsun
 
