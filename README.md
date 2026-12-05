@@ -50,14 +50,14 @@ This is for a student to compare their attributes with other students attending 
 
 Note that: comparing_input.txt, student.csv, course.csv, must exist and in the same format as the provided test files.
 
-The flow is:
-1, student enters sid
-2, print out the student's attributes
-3, student chooses to edit their attributes (3-1) or do the comparing (3-2)
-  3-1, student enter their new attributes and return to step 3
-  3-2, student choose which course to do the comparing and go to step 4
-4, doing the comparing
-5, print result to terminal, and write result to output.csv
+The flow is:<br>
+1, student enters sid<br>
+2, print out the student's attributes<br>
+3, student chooses to edit their attributes (3-1) or do the comparing (3-2)<br>
+  3-1, student enter their new attributes and return to step 3<br>
+  3-2, student choose which course to do the comparing and go to step 4<br>
+4, doing the comparing<br>
+5, print result to terminal, and write result to output.csv<br>
 
 ### For grouping program(grouping mode, for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
 ```bash
