@@ -12,8 +12,7 @@ made the whole grouping mode which is the whole thing that will run if your inpu
 ```bash
 python main.py grouping_input.txt
 ```
-the entire code, test cases and function all by myself
-assisted on merging the  comparing mode and the grouping mode
+the entire code, test cases and function all by myself and assisted on merging the  comparing mode and the grouping mode
 
 ### 2.Name:Li Ka Tsun
 
