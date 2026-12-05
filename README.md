@@ -1,16 +1,87 @@
 # student-grouping-project
 For helping students to from groups in the courses they attend
 
+# Workload allocation
+### 1.Name:Yu Cheuk San
+
+student id: 14640991
+
+contribution: made the whole grouping mode
+
+### 2.Name:Li Ka Tsun
+
+student  id:14640641
+
+contribution:
+
+### 3.Name: Cheng Kwan Chak
+
+student  id: 14645102
+
+contribution:
+
+### 4.Name:Lam Chi Yan
+
+student  id:14634984
+
+contribution: made the comparing mode, and structures of comparing_input.txt, student.csv, course.csv, output.csv 
+
+### 5.Name:Leong Wai Chun
+
+student  id:14642185
+
+contribution:
+
+### 6.Name:Ng Kin Sing
+
+student  id:14638528
+
+contribution:
+
 ## How to Run
 
 Run the program from your terminal with the the following bash command:
 
-For comparing program:
+### For comparing program:
 ```bash
 python main.py comparing_input.txt output.csv
 ```
+This is for a student to compare their attributes with other students attending in the same course, and list out the students in the order of how similar they are, basically helping the student find suitable group members with similar personal attributes.
 
-For grouping program:
+Note that: comparing_input.txt, student.csv, course.csv, must exist and in the same format as the provided test files.
+
+The flow is:<br>
+1, student enters sid<br>
+2, print out the student's attributes<br>
+3, student chooses to edit their attributes (3-1) or do the comparing (3-2)<br>
+&emsp;3-1, student enter their new attributes and return to step 3<br>
+&emsp;3-2, student choose which course to do the comparing and go to step 4<br>
+4, doing the comparing<br>
+5, print result to terminal, and write result to output.csv<br>
+
+### For grouping program(grouping mode, for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
 ```bash
-python main.py grouping_input.txt output.csv
+python main.py grouping_input.txt
 ```
+  there is a small bug were you have to (save and exit) twice to actually save and exit
+  
+  u may enter the number in the () to proceed
+  example:
+  ```bash
+  pick an option:
+  (0)save and exit
+  (1)login
+  plz insert a number as your option:
+  ```
+  if u wanna (save and exit), u may press 0 then press enter in your keyboard
+
+  TEST CASE for grouping mode
+  copy the text inside the '' of the test case and paste it into a file named "grouping_input.txt" then run on the mode where you enter
+  ```bash
+  python main.py grouping_input.txt
+  ```
+test case 1:
+''
+  
+
+  
