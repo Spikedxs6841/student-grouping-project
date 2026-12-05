@@ -120,8 +120,9 @@ python main.py grouping_input.txt
   
  ----------------------------------------------------------------------------------------------------
 
-  TEST CASE for grouping mode
-  copy the text inside the following text of the test case and paste it into a file named "grouping_input.txt" then run on the grouping mode
+  TEST CASE for grouping mode !SUCH TEST CASES ONLY WORK ON GROUPING MODE!
+  
+  copy the text of the test case and paste it into a file named "grouping_input.txt" 
   
   test case 1:
 
