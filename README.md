@@ -71,8 +71,8 @@ meeting_preference: 2<br>
 role_initiative: 2<br>
 
 What would you like to do?<br>
-1. Edit my attributes<br>
-2. Choose a course for cosine similarity comparing<br>
+1\. Edit my attributes<br>
+2\. Choose a course for cosine similarity comparing<br>
 Enter 1 or 2: <br>
 
 For option 1, the following will show:<br>
@@ -82,10 +82,10 @@ Enter new name: <br>
 After all attributes are entered, the program return to the showing attributes and choosing<br>
 For option 2, the following will show:<br>
 --- Your Enrolled Courses ---<br>
-1. COMP2011<br>
-2. COMP2021<br>
-3. MATH1014<br>
-4. ISOM2010<br>
+1\. COMP2011<br>
+2\. COMP2021<br>
+3\. MATH1014<br>
+4\. ISOM2010<br>
 Enter the number of the course you want to select: <br>
 
 For 1, the following will show:<br>
