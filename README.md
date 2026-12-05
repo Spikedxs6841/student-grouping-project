@@ -18,7 +18,7 @@ contribution:
 
 student  id: 14645102
 
-contribution:
+contribution: made the output nand test in code
 
 ### 4.Name:Lam Chi Yan
 
