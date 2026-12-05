@@ -59,6 +59,52 @@ The flow is:<br>
 4, doing the comparing<br>
 5, print result to terminal, and write result to output.csv<br>
 
+### Test case:
+For the provided test files, after entering S001, the following will show:<br>
+--- Your Current Attributes ---<br>
+sid: S001<br>
+name: Alex Smith<br>
+work_schedule: 1<br>
+deadline_style: 1<br>
+communication_freq: 3<br>
+meeting_preference: 2<br>
+role_initiative: 2<br>
+
+What would you like to do?<br>
+1. Edit my attributes<br>
+2. Choose a course for cosine similarity comparing<br>
+Enter 1 or 2: <br>
+
+For option 1, the following will show:<br>
+--- Re-enter Your Attributes ---<br>
+Enter new name: <br>
+
+After all attributes are entered, the program return to the showing attributes and choosing<br>
+For option 2, the following will show:<br>
+--- Your Enrolled Courses ---<br>
+1. COMP2011<br>
+2. COMP2021<br>
+3. MATH1014<br>
+4. ISOM2010<br>
+Enter the number of the course you want to select: <br>
+
+For 1, the following will show:<br>
+Calculating similarity for course: COMP2011...<br>
+
+Results saved to output.csv (Highest to Lowest):<br>
+SID: S079 | Name: Ivan Cheng | Score: 0.9862<br>
+SID: S014 | Name: Nathan Poon | Score: 0.9832<br>
+SID: S077 | Name: Gordon Wilson | Score: 0.9762<br>
+SID: S071 | Name: Adrian Johnson | Score: 0.9737<br>
+SID: S099 | Name: Edwin Cheng | Score: 0.964<br>
+SID: S073 | Name: Calvin Chan | Score: 0.9558<br>
+SID: S070 | Name: Yuki Yeung | Score: 0.9272
+SID: S016 | Name: Patrick Clark | Score: 0.9177<br>
+SID: S088 | Name: Rebecca Smith | Score: 0.<br>
+SID: S055 | Name: Edward Lee | Score: 0.9089<br>
+... (not actually shown in terminal, just saving space)<br>
+Then the program will end, and this output is saved to output.csv<br>
+
 ### For grouping program(grouping mode, for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
 ```bash
 python main.py grouping_input.txt
