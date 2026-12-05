@@ -14,14 +14,14 @@ For grouping program:
 ```bash
 python main.py grouping_input.txt
 ```
-there is a small bug were you have to (save and exit) twice to actually save and exit
-
-u may enter the number in the () to proceed
-example:
-```bash
-pick an option:
-(0)save and exit
-(1)login
-plz insert a number as your option:
-```
-if u wanna (save and exit), u may press 0 then press enter in your keyboard
+  there is a small bug were you have to (save and exit) twice to actually save and exit
+  
+  u may enter the number in the () to proceed
+  example:
+  ```bash
+  pick an option:
+  (0)save and exit
+  (1)login
+  plz insert a number as your option:
+  ```
+  if u wanna (save and exit), u may press 0 then press enter in your keyboard
