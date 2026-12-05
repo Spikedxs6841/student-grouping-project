@@ -6,7 +6,9 @@ For helping students to from groups in the courses they attend
 
 student id: 14640991
 
-contribution: made the whole grouping mode and all used functions in grouping mode which is the whole thing that will run if your input is 'python main.py grouping_input.txt' from the planning to input, processing and output
+contribution: made the whole grouping mode and all used functions in grouping mode which is the whole thing that will run if your input is ```bash
+python main.py grouping_input.txt
+```  from the planning to input, processing and output part but others might have edited it 
 
 ### 2.Name:Li Ka Tsun
 
