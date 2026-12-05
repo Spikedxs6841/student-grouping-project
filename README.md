@@ -98,7 +98,7 @@ SID: S077 | Name: Gordon Wilson | Score: 0.9762<br>
 SID: S071 | Name: Adrian Johnson | Score: 0.9737<br>
 SID: S099 | Name: Edwin Cheng | Score: 0.964<br>
 SID: S073 | Name: Calvin Chan | Score: 0.9558<br>
-SID: S070 | Name: Yuki Yeung | Score: 0.9272
+SID: S070 | Name: Yuki Yeung | Score: 0.9272<br>
 SID: S016 | Name: Patrick Clark | Score: 0.9177<br>
 SID: S088 | Name: Rebecca Smith | Score: 0.<br>
 SID: S055 | Name: Edward Lee | Score: 0.9089<br>
