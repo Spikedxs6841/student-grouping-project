@@ -10,7 +10,7 @@ For comparing program:
 python main.py comparing_input.txt output.csv
 ```
 
-For grouping program:  
+For grouping program(a mode for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
 ```bash
 python main.py grouping_input.txt
 ```
@@ -25,3 +25,14 @@ python main.py grouping_input.txt
   plz insert a number as your option:
   ```
   if u wanna (save and exit), u may press 0 then press enter in your keyboard
+
+  TEST CASE for grouping mode
+  copy the text inside the '' of the test case and paste it into a file named "grouping_input.txt" then run on the mode where you enter
+  ```bash
+  python main.py grouping_input.txt
+  ```
+test case 1:
+''
+  
+
+  
