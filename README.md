@@ -95,7 +95,12 @@ python main.py grouping_input.txt
 
   TEST CASE for grouping mode
   copy the text inside the following text of the test case and paste it into a file named "grouping_input.txt" then run on the grouping mode
+  
   test case 1:
+  
+  ```bash
+  i am a teacher
+  ```
 
 
   test case 2:
