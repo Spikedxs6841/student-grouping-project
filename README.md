@@ -78,7 +78,9 @@ python main.py grouping_input.txt
 
   if u wanna login as teacher:
   1.choose login
-  2.enter 'Brian_University' which acts as a username passcode for all teachers
+  2.enter ```bash
+  Brian_University
+    ``` which acts as a username passcode for all teachers
   3.enter 'i am a teacher' which acts as a password passcode for all teachers
 
   ----------------------------------------------------------------------------------------------------
