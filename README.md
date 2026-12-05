@@ -147,13 +147,14 @@ python main.py grouping_input.txt
 
   if test cases above are used then u may log in as following students 
 
-  1. Amy
-     student id:
+1. Amy
+   
+student id:
 ```bash
 12345678
 ```
 
-  password:
+password:
 ```bash
 ABC123
 ```
