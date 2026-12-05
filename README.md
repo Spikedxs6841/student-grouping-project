@@ -66,7 +66,7 @@ python main.py grouping_input.txt
   ----------------------------------------------------------------------------------------------------
   u may enter the number in the () to proceed
   example:
-  ```bash
+  ```
   pick an option:
   (0)save and exit
   (1)login
