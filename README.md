@@ -147,7 +147,7 @@ python main.py grouping_input.txt
 
   if test cases above are used then u may log in as following students 
 
-1. Amy[[-1, '12345678', 'Amy'], ['ABC123', '1a2b3c'], [1, 2, 3, 4, 5]]
+1. Amy  [[-1, '12345678', 'Amy'], ['ABC123', '1a2b3c'], [1, 2, 3, 4, 5]]
    
 student id:
 ```bash
@@ -164,7 +164,7 @@ invite password:
 1a2b3c
 ```
 
-2. Brian[[0, '14640991', 'Brian'], ['A1B2C3', '11aB'], [5, 4, 3, 2, 1]]
+2. Brian  [[0, '14640991', 'Brian'], ['A1B2C3', '11aB'], [5, 4, 3, 2, 1]]
    
 student id:
 ```bash
