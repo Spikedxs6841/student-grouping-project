@@ -67,46 +67,51 @@ The flow is:<br>
 
 ### Test case:
 #### For the provided test files, after entering S001, the following will show:
---- Your Current Attributes ---<br>
-sid: S001<br>
-name: Alex Smith<br>
-work_schedule: 1<br>
-deadline_style: 1<br>
-communication_freq: 3<br>
-meeting_preference: 2<br>
-role_initiative: 2<br>
+```
+--- Your Current Attributes ---
+sid: S001
+name: Alex Smith
+work_schedule: 1
+deadline_style: 1
+communication_freq: 3
+meeting_preference: 2
+role_initiative: 2
 
-What would you like to do?<br>
-1\. Edit my attributes<br>
-2\. Choose a course for cosine similarity comparing<br>
-Enter 1 or 2: <br>
-
+What would you like to do?
+1\. Edit my attributes
+2\. Choose a course for cosine similarity comparing
+Enter 1 or 2: 
+```
 #### For option 1, the following will show:
---- Re-enter Your Attributes ---<br>
-Enter new name: <br>
-
+```
+--- Re-enter Your Attributes ---
+Enter new name: 
+```
 #### After all attributes are entered, the program return to the showing attributes and choosing
 #### For option 2, the following will show:
---- Your Enrolled Courses ---<br>
-1\. COMP2011<br>
-2\. COMP2021<br>
-3\. MATH1014<br>
-4\. ISOM2010<br>
-Enter the number of the course you want to select: <br>
-
+```
+--- Your Enrolled Courses ---
+1\. COMP2011
+2\. COMP2021
+3\. MATH1014
+4\. ISOM2010
+Enter the number of the course you want to select: 
+```
 #### For 1, the following will show:
-Calculating similarity for course: COMP2011...<br>
+```
+Calculating similarity for course: COMP2011...
 
-Results saved to output.csv (Highest to Lowest):<br>
-SID: S079 | Name: Ivan Cheng | Score: 0.9862<br>
-SID: S014 | Name: Nathan Poon | Score: 0.9832<br>
-SID: S077 | Name: Gordon Wilson | Score: 0.9762<br>
-SID: S071 | Name: Adrian Johnson | Score: 0.9737<br>
-SID: S099 | Name: Edwin Cheng | Score: 0.964<br>
-SID: S073 | Name: Calvin Chan | Score: 0.9558<br>
-SID: S070 | Name: Yuki Yeung | Score: 0.9272<br>
-SID: S016 | Name: Patrick Clark | Score: 0.9177<br>
-... (not actually shown in terminal, just saving space)<br>
+Results saved to output.csv (Highest to Lowest):
+SID: S079 | Name: Ivan Cheng | Score: 0.9862
+SID: S014 | Name: Nathan Poon | Score: 0.9832
+SID: S077 | Name: Gordon Wilson | Score: 0.9762
+SID: S071 | Name: Adrian Johnson | Score: 0.9737
+SID: S099 | Name: Edwin Cheng | Score: 0.964
+SID: S073 | Name: Calvin Chan | Score: 0.9558
+SID: S070 | Name: Yuki Yeung | Score: 0.9272
+SID: S016 | Name: Patrick Clark | Score: 0.9177
+... (not actually shown in terminal, just saving space)
+```
 #### Then the program will end, and this output is saved to output.csv
 
 ### For grouping program(grouping mode, for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
