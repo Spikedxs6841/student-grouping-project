@@ -25,7 +25,7 @@ contribution:
 
 student  id: 14645102
 
-contribution: demonstrated the output part, including students' grouping status and teacher access only's grouping report
+contribution: made the output generator part, including students' grouping status and teacher access only's grouping report
 
 ### 4.Name:Lam Chi Yan
 
