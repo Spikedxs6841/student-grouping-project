@@ -190,3 +190,6 @@ invite password:
 ```bash
 11aB
 ```
+
+# Usage of AI
+The data in student.csv and course.csv is generated with AI, as it will be too annoying for us to type in every data by hand.
