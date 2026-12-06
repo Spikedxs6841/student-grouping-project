@@ -180,10 +180,10 @@ def main():
     student_map = {s["sid"]: s for s in students}
 
     # for student to enter their sid and check sid
-    sid = input("Enter your SID: ").strip()
-    if sid not in student_map:
-        print("SID not found!")
-        sys.exit(1)
+    sid = input("Enter your SID: ").strip().upper()
+    while sid not in student_map:
+        print("SID not found! Please try again.")
+        sid = input("Enter your SID: ").strip().upper()
 
     current_student = student_map[sid]
 
