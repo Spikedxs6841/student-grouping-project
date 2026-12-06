@@ -646,8 +646,7 @@ else:
             to_add_student_part = False
             to_view_student_list_part=False
             to_auto_grouping_part=False
-            to_gen_grpdata = False
-            answer=question_mc(['welcome teacher!'],['(0)save and exit','(1)back','(2)add student to project (u missed some?)','(3)view student list(LOOK AT ALL YOUR BELOVED STUDENTS)','(4)start auto grouping(Warning: remember to save and exit to store it)','(5)generate report(will not affect data)'])
+            answer=question_mc(['welcome teacher!'],['(0)save and exit','(1)back','(2)add student to project (u missed some?)','(3)view student list(LOOK AT ALL YOUR BELOVED STUDENTS)','(4)start auto grouping(Warning: remember to save and exit to store it)'])
             if answer == '0':
                 save_and_exit = True
             elif answer == '1':
@@ -656,10 +655,9 @@ else:
                 to_add_student_part=True
             elif answer=='3':
                 to_view_student_list_part=True
-            elif answer=='4':
+            else :
                 to_auto_grouping_part=True
-            else:
-                to_gen_grpdata = True
+            
 
             # ANS[2] - start of {process->teacher part->add student part}
             if to_add_student_part== True:
@@ -762,11 +760,7 @@ else:
                             groups[abs(the_group_index)][0][1] = get_student_preference_from_data(j)
                 # end of initializing groups and ungrouped
 
-                # ANS[5] Generate group data (call frpoutput.py)
-                if to_gen_grpdata == True:
-                    to_gen_grpdata = False
-                    import grpoutput
-                    grpoutput.genreport(test_case_data)
+                
 
                 # start of initializing grouping field
                 grouping_field = [[], []]
