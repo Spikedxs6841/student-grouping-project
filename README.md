@@ -6,11 +6,13 @@ For helping students to from groups in the courses they attend
 
 student id: 14640991
 
-contribution: made the whole grouping mode and all used functions in grouping mode which is the whole thing that will run if your input is 
+contribution: 
+
+made the whole grouping mode which is the whole thing that will run if your input is 
 ```bash
 python main.py grouping_input.txt
 ```
-from the planning to input, processing and output part all by myself
+the entire code, all the test cases and all used functions of the grouping mode all by myself and assisted on merging the  comparing mode and the grouping mode
 
 ### 2.Name:Li Ka Tsun
 
