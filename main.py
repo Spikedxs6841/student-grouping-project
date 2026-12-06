@@ -540,7 +540,8 @@ else:
             to_add_student_part = False
             to_view_student_list_part=False
             to_auto_grouping_part=False
-            answer=question_mc(['welcome teacher!'],['(0)save and exit','(1)back','(2)add student to project (u missed some?)','(3)view student list(LOOK AT ALL YOUR BELOVED STUDENTS)','(4)start auto grouping(Warning: remember to save and exit to store it)'])
+            to_gen_grpdata = False
+            answer=question_mc(['welcome teacher!'],['(0)save and exit','(1)back','(2)add student to project (u missed some?)','(3)view student list(LOOK AT ALL YOUR BELOVED STUDENTS)','(4)start auto grouping(Warning: remember to save and exit to store it)','(5)generate report(will not affect data)'])
             if answer == '0':
                 save_and_exit = True
             elif answer == '1':
@@ -549,10 +550,12 @@ else:
                 to_add_student_part=True
             elif answer=='3':
                 to_view_student_list_part=True
-            else:
+            elif answer=='4':
                 to_auto_grouping_part=True
+            else:
+                to_gen_grpdata = True
 
-            #start of {process->teacher part->add student part}
+            # ANS[2] - start of {process->teacher part->add student part}
             if to_add_student_part== True:
                 to_add_student_part=False
                 new_student = []
@@ -605,7 +608,7 @@ else:
                 to_teacher_part=True
             #end of {process->teacher part->add student part}
 
-            # start of {process->teacher part->view student list part}
+            #  ANS[3] - start of {process->teacher part->view student list part}
             if to_view_student_list_part==True:
                 to_view_student_list_part=False
                 list_to_be_viewed = []
@@ -623,7 +626,7 @@ else:
                 to_teacher_part = True
             # end of {process->teacher part->view student list part}
 
-            #start of {process->teacher part->auto grouping part}
+            #  ANS[4] - start of {process->teacher part->auto grouping part}
             if to_auto_grouping_part == True:
                 to_auto_grouping_part = False
                 #answer=(['in some cases there will be left over students in situations like','dividing 21 students into groups of 5','loose mode:','advantage:minimize the amount of groups','disadvantage:though our system will try to prevent it but some group may have a lot more group members in some worst cases because i think spliting friends apart is bad','strict mode:','advantage:amount of members in a group will not exceed the limit','disadvantage:there may be a lot of groups with small amount of members same reason for disadvantage of loose mode','','plz pick a mode'],['(0)back','(1)loose mode','(2)strict mode'])
@@ -652,6 +655,12 @@ else:
                         if the_group_index < 0:
                             groups[abs(the_group_index)][0][1] = get_student_preference_from_data(j)
                 # end of initializing groups and ungrouped
+
+                # ANS[5] Generate group data (call frpoutput.py)
+                if to_gen_grpdata == True:
+                    to_gen_grpdata = False
+                    import grpoutput
+                    grpoutput.genreport(test_case_data)
 
                 # start of initializing grouping field
                 grouping_field = [[], []]
