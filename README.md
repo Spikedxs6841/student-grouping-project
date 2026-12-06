@@ -81,12 +81,12 @@ What would you like to do?<br>
 2\. Choose a course for cosine similarity comparing<br>
 Enter 1 or 2: <br>
 
-For option 1, the following will show:<br>
+#### For option 1, the following will show:
 --- Re-enter Your Attributes ---<br>
 Enter new name: <br>
 
-After all attributes are entered, the program return to the showing attributes and choosing<br>
-For option 2, the following will show:<br>
+#### After all attributes are entered, the program return to the showing attributes and choosing
+#### For option 2, the following will show:
 --- Your Enrolled Courses ---<br>
 1\. COMP2011<br>
 2\. COMP2021<br>
@@ -94,7 +94,7 @@ For option 2, the following will show:<br>
 4\. ISOM2010<br>
 Enter the number of the course you want to select: <br>
 
-For 1, the following will show:<br>
+#### For 1, the following will show:
 Calculating similarity for course: COMP2011...<br>
 
 Results saved to output.csv (Highest to Lowest):<br>
@@ -107,7 +107,7 @@ SID: S073 | Name: Calvin Chan | Score: 0.9558<br>
 SID: S070 | Name: Yuki Yeung | Score: 0.9272<br>
 SID: S016 | Name: Patrick Clark | Score: 0.9177<br>
 ... (not actually shown in terminal, just saving space)<br>
-Then the program will end, and this output is saved to output.csv<br>
+#### Then the program will end, and this output is saved to output.csv
 
 ### For grouping program(grouping mode, for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
 ```bash
