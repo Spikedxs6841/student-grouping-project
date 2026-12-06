@@ -198,7 +198,8 @@ def main():
         print("\nWhat would you like to do?")
         print("1. Edit my attributes")
         print("2. Choose a course for cosine similarity comparing")
-        choice = input("Enter 1 or 2: ").strip()
+        print("3. Exit")
+        choice = input("Enter 1, 2, or 3: ").strip()
 
         if choice == "1":
             # student re-enters all attributes
@@ -274,10 +275,21 @@ def main():
             if use_weighted == "y":
                 weighted_compare_course(current_student, selected_course, courses, student_map, feature_columns)
 
+            again = input("\nDo you want to return to the menu? (y/n): ").strip().lower()
+            while again != "y" and again != "n":
+                print("Invalid input! Please enter y or n.")
+                again = input("Do you want to return to the menu? (y/n): ").strip().lower()
+
+            if again == "n":
+                print("Goodbye!")
+                break
+
+        elif choice == "3":
+            print("Goodbye!")
             break
 
         else:
-            print("Invalid choice. Please enter 1 or 2.")
+            print("Invalid choice. Please enter 1, 2, or 3.")
 
 #functions
 
