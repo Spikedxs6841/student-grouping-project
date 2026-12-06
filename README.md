@@ -80,7 +80,8 @@ role_initiative: 2
 What would you like to do?
 1\. Edit my attributes
 2\. Choose a course for cosine similarity comparing
-Enter 1 or 2: 
+3\. Exit
+Enter 1, 2, or 3:
 ```
 #### For option 1, the following will show:
 ```
@@ -113,6 +114,55 @@ SID: S016 | Name: Patrick Clark | Score: 0.9177
 ... (not actually shown in terminal, just saving space)
 ```
 #### Then the program will end, and this output is saved to output.csv
+
+### Weighted Similarity Comparing with Filter:
+After running normal cosine similarity comparing (Option 2), the program asks `(y/n)` if the student wants to run weighted similarity comparing with a minimum score filter for the selected course.
+
+The flow is:<br>
+1. Enter `y` to start `weighted_compare_course()` for the selected course.<br>
+2. Enter an importance weight (`1 = Low`, `2 = Medium`, `3 = High`) for each of the 5 attributes.<br>
+3. Enter a minimum similarity score (`0.0` to `1.0`) to filter out low matches.<br>
+4. `weighted_cosine_similarity()` scales each attribute by its weight and reuses `cosine_similarity_function()` to compute the weighted score.<br>
+5. Classmates with `score >= min_score` are sorted from highest to lowest and printed in the terminal.<br>
+
+#### Test Case 1 — Weighted Comparison & Score Filter (`S001`, `COMP2011`):
+```text
+Do you want to do weighted similarity comparing with filter for COMP2011? (y/n): y
+
+--- Set Importance Weights (1 = Low, 2 = Medium, 3 = High) ---
+Weight for work_schedule (1, 2, or 3): 3
+Weight for deadline_style (1, 2, or 3): 3
+Weight for communication_freq (1, 2, or 3): 1
+Weight for meeting_preference (1, 2, or 3): 1
+Weight for role_initiative (1, 2, or 3): 2
+
+Enter minimum similarity score to show (0.0 to 1.0, e.g. 0.85): 0.95
+
+=== Weighted Similarity Results (COMP2011) ===
+Student: S001 (Alex Smith)
+Weights: work_schedule=3, deadline_style=3, communication_freq=1, meeting_preference=1, role_initiative=2
+Minimum Score Filter: 0.95
+--------------------------------------------------
+1. SID: S014 | Name: Nathan Poon | Score: 0.9862
+2. SID: S077 | Name: Gordon Wilson | Score: 0.9804
+3. SID: S079 | Name: Ivan Cheng | Score: 0.9728
+4. SID: S071 | Name: Adrian Johnson | Score: 0.9501
+```
+
+#### Test Case 2 — Invalid Input Validation & Edge Case:
+- Entering an invalid weight (e.g. `5`) prints `Invalid input! Please enter 1, 2, or 3.` and re-input.
+- Entering a non-numeric or out-of-range filter (e.g. `abc` or `1.5`) prints an error message.
+- Entering a very high filter (e.g. `0.999`) prints `No classmates met the minimum similarity score.`
+
+#### Return to the menu
+After Weighted Similarity Comparing finishes, the program asks Do you want to return to the menu? (y/n):
+Entering `y` returns to the main menu so the student can edit attributes, compare another course, or exit.
+Entering `n` prints Goodbye! and ends the program.
+
+#### For option 3, the following will show:
+```
+Goodbye! 
+```
 
 ### For grouping program(grouping mode, for students to add groupmates to their group and for teachers to start auto grouping to add ungrouped students into the most suitable group available):  
 ```bash
